@@ -1,3 +1,33 @@
+import os
+import requests
+OLLAMA_HOST = os.getenv("OLLAMA_HOST")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:9b-q4_K_M")
+
+def consultar_llm(mensagem):
+   # identifica quando o endereço do servidor não foi configurado.
+   if not OLLAMA_HOST:
+        raise ValueError("A variável OLLAMA_HOST não foi configurada.")
+   url = f"{OLLAMA_HOST}/api/generate"
+
+   dados = {
+   "model": OLLAMA_MODEL,
+   "prompt": f"Classifique a mensagem em Elogio, Reclamação, Dúvida ou Solicitação. Responda apenas com a categoria. Mensagem: {mensagem}",
+   "stream": False
+}
+
+   resposta = requests.post(
+        url,
+        json=dados,
+        timeout=120
+    )
+
+   resposta.raise_for_status()
+
+
+   resultado = resposta.json()
+   return resultado["response"]
+   
+
 def saudacao():
     print ("\nBem-vindo !")
 
@@ -27,7 +57,16 @@ if __name__ == "__main__":
      if not mensagem.strip():
       print("\nAtenção! Por favor, digite uma mensagem.")
       continue
-     resultado = classificar_mensagem(mensagem)
-     print("Mensagem Recebida:", mensagem)
-     print("Classificação:", resultado)
+     
+     # mensagem de erro e permite que o usuário tente novamente ao invés de encerrar o programa inesperadamente.
+     try:
+      resultado = consultar_llm(mensagem)
+      print("Mensagem Recebida:", mensagem)
+      print("Classificação:", resultado)
+
+     except requests.exceptions.RequestException as erro:
+      print("Erro na comunicação com a LLM:", erro)
+
+     except ValueError as erro:
+      print ("Erro:", erro)    
  

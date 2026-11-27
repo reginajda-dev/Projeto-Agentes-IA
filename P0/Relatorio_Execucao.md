@@ -55,3 +55,34 @@ O classificador baseado em palavras-chave está funcional.
 A integração com uma API de modelo de linguagem (LLM) ainda não foi implementada.
 
 O Nível Básico do P0 permanece em desenvolvimento.
+
+
+
+## Integração com LLM — Teste de tratamento de exceção
+
+**Data:** 26/11/2026
+
+### Objetivo do teste
+
+Verificar o comportamento da aplicação quando a variável de ambiente `OLLAMA_HOST` não estiver configurada.
+
+### Procedimento
+
+- Execução da aplicação pelo terminal.
+- Envio da mensagem: "gostei do atendimento!".
+- Verificação do tratamento da exceção.
+- Encerramento da aplicação por meio do comando `sair`.
+
+### Resultado obtido
+
+A aplicação identificou a ausência da variável de ambiente e apresentou a seguinte mensagem:
+
+`Erro: A variável OLLAMA_HOST não foi configurada.`
+
+Após apresentar o erro, o programa permaneceu em execução, permitindo uma nova entrada do usuário.
+
+**Status do teste:** Aprovado.
+
+### Observação
+
+Este teste valida o tratamento da ausência de configuração do servidor. A comunicação real com a LLM institucional e o tratamento de falhas HTTP ainda precisam ser validados.
