@@ -56,7 +56,7 @@ A integração com uma API de modelo de linguagem (LLM) ainda não foi implement
 
 O Nível Básico do P0 permanece em desenvolvimento.
 
-
+#_______________________________________________________
 
 ## Integração com LLM — Teste de tratamento de exceção
 
@@ -86,3 +86,39 @@ Após apresentar o erro, o programa permaneceu em execução, permitindo uma nov
 ### Observação
 
 Este teste valida o tratamento da ausência de configuração do servidor. A comunicação real com a LLM institucional e o tratamento de falhas HTTP ainda precisam ser validados.
+
+#___________________________________________________________
+
+## Containerização da aplicação com Docker
+
+**Data:** 27/11/26
+
+### Objetivo
+
+Validar a execução da aplicação Python em um ambiente isolado utilizando Docker.
+
+### Procedimento
+
+- Criação do Dockerfile.
+- Definição da imagem base Python 3.14-slim.
+- Instalação das dependências do projeto.
+- Construção da imagem `p0-classificador:latest`.
+- Verificação da imagem criada.
+- Execução do container em modo interativo.
+- Teste de tratamento de exceção na ausência da variável `OLLAMA_HOST`.
+
+### Resultado obtido
+
+A aplicação foi executada corretamente dentro do container Docker.
+
+Ao receber a mensagem "gostei muito do atendimento", a aplicação apresentou o seguinte retorno:
+
+`Erro: A variável OLLAMA_HOST não foi configurada.`
+
+Após apresentar o erro, o programa permaneceu em execução, permitindo uma nova entrada do usuário.
+
+**Status do teste:** Aprovado.
+
+### Observação
+
+A execução da aplicação e o tratamento da ausência de configuração foram validados no ambiente Docker. A comunicação real com a LLM institucional ainda precisa ser testada.
